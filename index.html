@@ -214,8 +214,11 @@ img{display:block;max-width:100%;height:auto}
 @media (min-width:900px){
   :root{--gutter-l:40px;--gutter-r:40px}
   body{font-size:17px}
-  .over-photo{padding-bottom:0}
-  .action-bar{display:none}
+  .over-photo{padding-bottom:56px}
+  /* 下の固定バーはPCでも出す（2026-12-06 本人「パソコンでも出す」）。申し込みの側を右に広めに取る */
+  .action-bar{grid-template-columns:1fr minmax(360px,34%)}
+  .action-bar a{min-height:56px;font-size:16px}
+  .action-bar a:last-child{font-size:19px;letter-spacing:.12em}
 
   /* 右8割の写真＋その下にメニューの帯。左の和紙に屋号と縦書きの一言 */
   .masthead{--head:0px;--hero-h:max(550px,min(calc(100svh - 100px),840px));grid-template-columns:20% 1fr;grid-template-rows:var(--hero-h) auto;align-items:stretch}
